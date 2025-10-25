@@ -1,10 +1,10 @@
-# MSSQL Performance Testing
+# Database Performance Testing
 
-A comprehensive performance testing setup for Microsoft SQL Server applications using Docker, K6, and Node.js.
+A comprehensive performance testing setup for database applications using Docker, K6, and Node.js. Currently optimized for Microsoft SQL Server with extensible architecture for other databases.
 
 ## 📋 Overview
 
-This project provides a complete testing environment for evaluating MSSQL database performance under various load conditions. It includes:
+This project provides a complete testing environment for evaluating database performance under various load conditions, with current focus on MSSQL. It includes:
 
 - **HR Portal Service**: A Node.js Express application that connects to MSSQL
 - **K6 Load Testing**: Automated performance testing with configurable scenarios
@@ -14,7 +14,7 @@ This project provides a complete testing environment for evaluating MSSQL databa
 ## 🏗️ Architecture
 
 ```
-mssql-perf/
+db-perf/
 ├── docker-compose.yml          # Main orchestration file
 ├── cleanup.sh                  # Environment cleanup script
 ├── .env                        # Environment variables
@@ -34,21 +34,21 @@ mssql-perf/
 ### Prerequisites
 
 - Docker and Docker Compose
-- MSSQL Server instance
+- Database server (MSSQL Server supported, extensible for others)
 - Git
 
 ### Setup
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
-   cd mssql-perf
+   git clone git@github.com:tanushangural/db-performance-testing.git
+   cd db-performance-testing
    ```
 
 2. **Configure environment variables**
    ```bash
    cp .env.example .env
-   # Edit .env with your MSSQL connection details
+   # Edit .env with your database connection details
    ```
 
 3. **Start the services**
@@ -68,7 +68,7 @@ mssql-perf/
 Create a `.env` file with the following variables:
 
 ```env
-# MSSQL Configuration
+# Database Configuration (MSSQL)
 MSSQL_HOST=your-mssql-host
 MSSQL_USER=your-username
 MSSQL_SA_PASSWORD=your-password
@@ -188,3 +188,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [MSSQL Node.js Driver](https://www.npmjs.com/package/mssql)
 - [Docker Compose Reference](https://docs.docker.com/compose/)
 - [New Relic APM](https://docs.newrelic.com/docs/apm/)
+
+## 🚀 Future Enhancements
+
+- Support for PostgreSQL
+- Support for MySQL
+- MongoDB performance testing
+- Multi-database comparison tools
